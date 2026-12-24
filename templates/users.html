@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Utilisateurs{% endblock %}
+{% block content %}<h1 class="h3 mb-3">Gestion des utilisateurs</h1><div class="row g-4"><div class="col-lg-5"><div class="card"><div class="card-body"><h2 class="h5">Créer un compte</h2>
+<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<div class="mb-3"><label class="form-label">Nom d'utilisateur</label><input class="form-control" name="username" required></div>
+<div class="mb-3"><label class="form-label">Mot de passe (12 caractères minimum)</label><input class="form-control" type="password" name="password" minlength="12" required></div>
+<div class="mb-3"><label class="form-label">Rôle</label><select class="form-select" name="role"><option value="user">Utilisateur</option><option value="admin">Administrateur</option></select></div>
+<button class="btn btn-primary">Créer</button></form></div></div></div>
+<div class="col-lg-7"><div class="card"><div class="table-responsive"><table class="table mb-0"><thead><tr><th>Utilisateur</th><th>Rôle</th><th>Créé le</th></tr></thead><tbody>{% for user in users %}<tr><td>{{ user.username }}</td><td>{{ user.role }}</td><td>{{ user.created_at.strftime('%d/%m/%Y') }}</td></tr>{% endfor %}</tbody></table></div></div></div></div>{% endblock %}
